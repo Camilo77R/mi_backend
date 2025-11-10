@@ -23,7 +23,8 @@ app.use(express.json());
 // montamos las rutas(endpoints)
 // /user no existe en fisico o hay carpeta => es solo un prefijo  o una base que express usa para concatenar las rutas del router
 // es como decir todo lo que empiece por /isers mandalo o users.js a "/" la raiz 
-app.use("/users", userRoutes);//agrego al menu la section de platos  de usuario
+app.use("/users", userRoutes);//express encadena la ruta desde aqui y luego va a routes para encadenar => eemplo /users es la ruta base de encadenamiento ...luego va a routes y a users.js y encadena la siguiente basandose en el metodo http por ejemplo get "/" eso es users aun pŕque no hay mas pero si pongo en la peticion /users/:id entoces desde aqui(index.js) va y encadena a /:id 
+//agrego al menu la section de platos  de usuario
 
 // aqui nos conectamos a mongodb atlas => 
 const mongoURI = process.env.MONGO_URI; //accedo al env y en la parte donde este MONGO_URI lo tomo como direccion
@@ -49,6 +50,10 @@ mongoose.connect(mongoURI)//conecto a la cocina con el restaurante
     console.error("Error al conectar Mongo DB: ", err.message);
     process.exit(1);
 })
+// NODEMON(dinamico) Y SINNODEMOON(estatico) => la diferencia radica en como se actualiza el server
+// sin nodemon el server inicia y se ejecuta la primera vez y se queda con lo qeu funciona => toma una foto de lo que sirve
+// si agrego  algo o quito no afecto por qeu el server esta "estatico"
+// con nodemoon => se reicia a cada cambio cada cosa qeu se haga sera la ultima version por eso el server esta pendiente y no s da errores o muestra lo que hacemos
 
 
 
